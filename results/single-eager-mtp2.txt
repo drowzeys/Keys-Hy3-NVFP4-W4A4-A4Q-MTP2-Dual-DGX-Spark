@@ -1,0 +1,1 @@
+single-stream: 512 tok in 27.3s decode = 18.78 tok/s (ttft 0.28s)

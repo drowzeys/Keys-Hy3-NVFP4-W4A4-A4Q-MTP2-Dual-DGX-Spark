@@ -1,0 +1,5 @@
+ctx ~8000: TTFT 4.56s (17 out tok)
+ctx ~48000: TTFT 31.96s (32 out tok)
+ctx ~96000: TTFT 66.16s (25 out tok)
+ctx ~192000: TTFT 210.92s (32 out tok)
+ctx ~250000: TTFT 181.06s (9 out tok)

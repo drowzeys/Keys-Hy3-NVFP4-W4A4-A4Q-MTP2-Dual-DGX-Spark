@@ -1,0 +1,20 @@
+
+Q: What is the capital of France? Answer in one sentence.
+A (8 tok, ttft 0.30s): The capital of France is Paris.
+
+Q: Write a haiku about mountains.
+A (20 tok, ttft 0.34s): Silent ancient peaks,
+clouds drift where the eagle sleeps—
+snow remembers light.
+
+Q: What is 17 * 23? Show your work briefly.
+A (57 tok, ttft 0.31s): We can use the distributive property:
+
+17 * 23 = 17 * (20 + 3)  
+= (17 * 20) + (17 * 3)  
+= 340 + 51  
+= 391
+
+**Answer: 391**
+
+COHERENCE: 3/3 pass

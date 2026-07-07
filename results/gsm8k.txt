@@ -1,0 +1,6 @@
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /home/keyspark/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Mon Jun 29 09:18:29 2026).
+GSM8K: 46/50 = 92.0%  (errors: 0)
+  ex0: got 24 want 18
+  ex1: got 3 want 3
+  ex2: got 70000 want 70000
