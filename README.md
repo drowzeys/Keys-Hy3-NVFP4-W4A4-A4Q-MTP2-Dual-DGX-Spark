@@ -179,3 +179,13 @@ eager AND CUDA graphs; with AND without the `hy_v3_mtp.py` overlay — the boot 
 MTP-less LibertAI works fine on the stock nightly (fp8 KV, ~11.5 tok/s single-stream).
 Related finding, same night: `flashinfer_cutlass` requires modelopt checkpoints WITH input
 scales — weight-only exports like this one hit the same illegal-access on that backend.
+
+### CUDA graphs on this stack (2026-07-09, tested): possible, but eager is faster
+
+First-ever graphs run on this image (`EAGER=0 UTIL=0.82 MAXLEN=229376` — the launcher now has an
+`EAGER` knob): capture succeeds (mixed prefill-decode PIECEWISE ×14), a 10-request sustained
+gauntlet passes with zero wedge (unlike the stock nightly, where replay hangs), MTP stays healthy
+(51% accept). But measured throughput **loses to eager**: 16.8–17.2 tok/s technical vs 20.4,
+14.5 prose vs 15.6, and the capture headroom costs 256K→224K ctx. At this model's ~50 ms/step,
+launch overhead is already amortized and the piecewise partition tax dominates. **Serve eager;
+use `EAGER=0` only as a demonstrator.**
