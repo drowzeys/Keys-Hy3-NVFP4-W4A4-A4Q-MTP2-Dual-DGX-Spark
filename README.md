@@ -154,3 +154,28 @@ python3 scripts/hy3-gsm8k.py 50
 ---
 Built 2026-07-07 on the keyscluster (spark-13b3 + 3× GX10). See docs/WALLS.md for the
 full failure ledger that this pathway routes around.
+
+## 2026-07-09 revalidation — LibertAI checkpoint, new bests
+
+The serve was rebuilt from scratch tonight (checkpoint re-downloaded — snapshot `8a805d68`,
+unchanged upstream — and sha256-verified blob-by-blob on both nodes; image re-streamed between
+nodes after a disk consolidation). Fresh numbers on the exact recipe above
+(A4Q=1, MTP k=2, nvfp4 KV, 256K ctx, eager):
+
+| Metric | 2026-07-08 | **2026-07-09** |
+|---|---|---|
+| C1 technical (512 tok, temp 0) | 17.2–18.4 tok/s | **20.4 tok/s** |
+| C1 prose | — | 15.6 tok/s |
+| MTP draft acceptance | ~47% | **56.1%** |
+| Tool calls (`hy_v3` + `:opensource` overlays) | ✓ | ✓ |
+| Coherence / math | ✓ | ✓ |
+
+**Hard-won compatibility note (save your boots):** LibertAI + MTP runs **only on this aeon-lineage
+image**. On every vLLM-0.25-line stack we tried tonight — stock `nightly-aarch64` AND the
+GB10-native `eugr/spark-vllm` build; marlin AND flashinfer_cutlass MoE; fp8 AND turboquant KV;
+eager AND CUDA graphs; with AND without the `hy_v3_mtp.py` overlay — the boot dies with
+`Triton Error [CUDA]: an illegal memory access` at warmup. The checkpoint is exonerated
+(hash-verified); the draft-load/kernel behavior this depends on lives only in this image.
+MTP-less LibertAI works fine on the stock nightly (fp8 KV, ~11.5 tok/s single-stream).
+Related finding, same night: `flashinfer_cutlass` requires modelopt checkpoints WITH input
+scales — weight-only exports like this one hit the same illegal-access on that backend.
